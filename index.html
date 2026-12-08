@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #49204f, #160e27 70%);
+    color: white;
+    font-family: 'Georgia', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    padding: 35px 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.small {
+    color: #ffb6cb;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 70px);
+    margin: 22px 0;
+    color: #ffd6e4;
+    text-shadow: 0 0 25px #ff6b9d;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff6b9d; }
+    to { text-shadow: 0 0 35px #ff4f91, 0 0 60px #ff4f91; }
+}
+
+.cake {
+    font-size: 85px;
+    margin: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #f5dce8;
+    margin: 25px auto;
+    max-width: 520px;
+}
+
+button {
+    background: linear-gradient(135deg, #ff75a8, #c44c91);
+    border: none;
+    padding: 15px 32px;
+    color: white;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #ff4f9166;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.hidden-message {
+    display: none;
+    margin-top: 25px;
+    color: #ffd1e1;
+    font-size: 20px;
+    line-height: 1.8;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff82ae;
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #bd91ae;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="small">A little surprise for someone special</div>
+
+    <h1>Happy Birthday ❤️</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        Today is all about celebrating you.
+        Someone who makes the world a little brighter
+        just by being in it.
+    </p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 💌
+    </button>
+
+    <div class="hidden-message" id="surprise">
+        You deserve all the happiness in the world. ❤️
+        <br><br>
+        May your life always be filled with laughter,
+        beautiful memories, endless love and dreams
+        that come true.
+        <br><br>
+        I'm so lucky to have you in my life.
+        <br>
+        Happy Birthday, Swati! 🎉
+    </div>
+
+    <div class="footer">
+        Made with love, just for you ✨
+    </div>
+
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("surprise").style.display = "block";
+    document.querySelector("button").style.display = "none";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
